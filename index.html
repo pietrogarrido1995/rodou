@@ -375,7 +375,7 @@ async function pull(first){
   const {data,error}=await S.sbc.from('docs').select('key,body');
   if(error)throw error;
   S.offline=false;S.dbMsg='';
-  if(!data.length){if(first&&!S.demo&&hasData())allKeys().forEach(k=>persist(k));go(true);return}
+  if(!data.length){if(S.demo){S.demo=false;S.settings=defSettings();S.months={};applyPrefs();toast('Conta conectada. Seus lançamentos agora são salvos e sincronizados.')}allKeys().forEach(k=>persist(k));go(true);return}
   const keep=new Set(getDirty()),skip=k=>keep.has(k)||busy[k]||pend[k];
   const months={};let st=null;
   for(const r of data){if(skip(r.key))continue;if(r.key==='settings')st=r.body;else if(r.key.startsWith('m-'))months[r.key.slice(2)]=r.body;lsSet('rodou:'+r.key,JSON.stringify(r.body))}
